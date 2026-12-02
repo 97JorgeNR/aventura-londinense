@@ -407,7 +407,7 @@ el.innerHTML=`<div class="art">${a.emoji}</div><div class="info"><div class="tim
   $("quiz").dataset.activity=a.id;
   $("quizMessage").textContent="";
   $("quiz").classList.remove("hidden");
- } else if(a.id==="museum" && localStorage.getItem("quiz_museum_unlocked")!=="1"){
+ } else if(a.id==="museum" && localStorage.getItem("quiz_museum_unlocked_v2")!=="1"){
   $("museumAnswer").value="";
   $("museumMessage").textContent="";
   $("quizMuseum").classList.remove("hidden");
@@ -594,7 +594,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   $("museumSubmit").addEventListener("click",()=>{
  const respuesta=$("museumAnswer").value.trim().toUpperCase();
  if(respuesta==="BUCKINGHAM PALACE"){
-  localStorage.setItem("quiz_museum_unlocked","1");
+  localStorage.setItem("quiz_museum_unlocked_v2","1");
   $("quizMuseum").classList.add("hidden");
   $("museumMessage").textContent="";
   const actividad=activities.find(a=>a.id==="museum");
