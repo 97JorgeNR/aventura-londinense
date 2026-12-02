@@ -52,6 +52,88 @@ button:disabled{opacity:.4}
   align-items:center;
   justify-content:center;
 }
+  #quiz{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:#101d2bee;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+  #quizMuseum{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:#101d2bee;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+#quizMuseum .panel{
+ width:100%;
+ max-width:500px;
+ margin:0;
+}
+#museumAnswer{
+ width:100%;
+ box-sizing:border-box;
+ margin:16px 0;
+ padding:14px;
+ border-radius:10px;
+}
+#quiz .panel{
+ width:100%;
+ max-width:500px;
+ margin:0;
+}
+  #quizMission{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:#101d2bee;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ overflow-y:auto;
+}
+#quizMission .panel{
+ width:100%;
+ max-width:500px;
+ margin:auto;
+}
+.crossword{
+ display:flex;
+ justify-content:center;
+ gap:4px;
+ margin:10px 0 20px;
+}
+.cross-letter,.fixed-letter{
+ width:30px;
+ height:38px;
+ box-sizing:border-box;
+ border:1px solid #c9a45c;
+ border-radius:5px;
+ text-align:center;
+ font-size:18px;
+ font-weight:bold;
+ text-transform:uppercase;
+}
+.cross-letter{
+ background:#fff;
+ color:#17243a;
+ padding:0;
+}
+.fixed-letter{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#d8bd83;
+ color:#17243a;
+}
 </style>
 </head>
 <body>
@@ -143,6 +225,64 @@ button:disabled{opacity:.4}
 <div id="detailContent"></div>
 </section>
 </main>
+  <div id="quiz" class="hidden">
+    <div id="quizMuseum" class="hidden">
+  <div class="panel center">
+    <div class="gold kicker">SEGUNDO ACERTIJO</div>
+    <h2>¡Vamos con el siguiente reto!</h2>
+    <p class="intro">¿Dónde vivía la reina Elizabeth II?</p>
+    <input id="museumAnswer" type="text" placeholder="Escribid vuestra respuesta">
+    <button id="museumSubmit" class="secondary">COMPROBAR RESPUESTA</button>
+    <p id="museumMessage" class="small"></p>
+  </div>
+      <div id="quizMission" class="hidden">
+  <div class="panel center">
+    <div class="gold kicker">TERCER ACERTIJO</div>
+    <h2>¡Descubrid el parque misterioso!</h2>
+    <p class="intro">Completad las letras que faltan para descubrir el nombre del parque que hemos cruzado. ¡No es Hyde Park!</p>
+
+    <p><strong>KENSINGTON</strong></p>
+    <div class="crossword">
+      <input class="cross-letter" maxlength="1" data-answer="K">
+      <input class="cross-letter" maxlength="1" data-answer="E">
+      <span class="fixed-letter">N</span>
+      <span class="fixed-letter">S</span>
+      <span class="fixed-letter">I</span>
+      <span class="fixed-letter">N</span>
+      <span class="fixed-letter">G</span>
+      <input class="cross-letter" maxlength="1" data-answer="T">
+      <input class="cross-letter" maxlength="1" data-answer="O">
+      <input class="cross-letter" maxlength="1" data-answer="N">
+    </div>
+
+    <p><strong>GARDENS</strong></p>
+    <div class="crossword">
+      <input class="cross-letter" maxlength="1" data-answer="G">
+      <input class="cross-letter" maxlength="1" data-answer="A">
+      <span class="fixed-letter">R</span>
+      <span class="fixed-letter">D</span>
+      <span class="fixed-letter">E</span>
+<span class="fixed-letter">N</span>
+<input class="cross-letter" maxlength="1" data-answer="S">
+    </div>
+
+    <button id="missionSubmit" class="secondary">COMPROBAR</button>
+    <p id="missionMessage" class="small"></p>
+  </div>
+</div>
+</div>
+  <div class="panel center">
+    <div class="gold kicker">PRIMER ACERTIJO</div>
+    <h2>¡Demostrad cuánto sabéis!</h2>
+    <p class="intro">¿Qué ciudad de Gran Bretaña vamos a conocer? ¿Y cómo se llama en su propio idioma?</p>
+    <div class="mission-buttons">
+      <button class="secondary quiz-option" data-answer="LONDRES">LONDRES</button>
+      <button class="secondary quiz-option" data-answer="LONDON">LONDON</button>
+      <button class="secondary quiz-option" data-answer="LIVERPOOL">LIVERPOOL</button>
+    </div>
+    <p id="quizMessage" class="small"></p>
+  </div>
+</div>
 <div class="footer">AVENTURA LONDINENSE · 30·12·2026</div>
 </div>
 <script>
@@ -260,7 +400,24 @@ function render(){
 
 el.innerHTML=`<div class="art">${a.emoji}</div><div class="info"><div class="time">${a.time} · LONDRES</div><p>¡Ya podéis descubrir esta aventura!</p></div>`;
 
-    if(!locked) el.addEventListener("click",()=>showDetail(a));
+    if(!locked) el.addEventListener("click",()=>{
+ if((a.id==="classic"||a.id==="reunion") && localStorage.getItem("quiz_classic_unlocked")!=="1"){
+  $("quiz").dataset.activity=a.id;
+  $("quizMessage").textContent="";
+  $("quiz").classList.remove("hidden");
+ } else if(a.id==="museum" && localStorage.getItem("quiz_museum_unlocked")!=="1"){
+  $("museumAnswer").value="";
+  $("museumMessage").textContent="";
+  $("quizMuseum").classList.remove("hidden");
+ } else if(a.id==="mission" && localStorage.getItem("quiz_mission_unlocked")!=="1"){
+  $("quizMission").querySelectorAll(".cross-letter").forEach(input=>input.value="");
+  $("missionMessage").textContent="";
+  $("quizMission").classList.remove("hidden");
+ } else {
+  showDetail(a);
+ }
+ }
+});
 
     $("activities").appendChild(el);
   });
@@ -420,6 +577,47 @@ $("enter").addEventListener("click",()=>{
 });
 if(sessionStorage.getItem("aventura_ok")==="1"){$("login").classList.add("hidden");$("app").classList.remove("hidden");render();}
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+  $("quiz").querySelectorAll(".quiz-option").forEach(button=>{
+ button.addEventListener("click",()=>{
+  if(button.dataset.answer==="LONDON"){
+   localStorage.setItem("quiz_classic_unlocked","1");
+   const actividad=activities.find(a=>a.id===$("quiz").dataset.activity);
+   $("quiz").classList.add("hidden");
+   $("quizMessage").textContent="";
+   if(actividad) showDetail(actividad);
+  } else {
+   $("quizMessage").textContent="¡Esa no es la respuesta! ¡Probad otra vez!";
+  }
+ });
+});
+  $("museumSubmit").addEventListener("click",()=>{
+ const respuesta=$("museumAnswer").value.trim().toUpperCase();
+ if(respuesta==="BUCKINGHAM PALACE"){
+  localStorage.setItem("quiz_museum_unlocked","1");
+  $("quizMuseum").classList.add("hidden");
+  $("museumMessage").textContent="";
+  const actividad=activities.find(a=>a.id==="museum");
+  if(actividad) showDetail(actividad);
+ } else {
+  $("museumMessage").textContent="¡Esa no es la respuesta! ¡Probad otra vez!";
+ }
+});
+  $("missionSubmit").addEventListener("click",()=>{
+ const casillas=$("quizMission").querySelectorAll(".cross-letter");
+ const correcta=Array.from(casillas).every(input=>
+  input.value.trim().toUpperCase()===input.dataset.answer
+ );
+
+ if(correcta){
+  localStorage.setItem("quiz_mission_unlocked","1");
+  $("quizMission").classList.add("hidden");
+  $("missionMessage").textContent="";
+  const actividad=activities.find(a=>a.id==="mission");
+  if(actividad) showDetail(actividad);
+ } else {
+  $("missionMessage").textContent="¡Todavía faltan letras! ¡Seguid intentándolo!";
+ }
+});
 </script>
 </body>
 </html>
