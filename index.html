@@ -225,8 +225,21 @@ button:disabled{opacity:.4}
 <div id="detailContent"></div>
 </section>
 </main>
-  <div id="quiz" class="hidden">
-    <div id="quizMuseum" class="hidden">
+<div id="quiz" class="hidden">
+  <div class="panel center">
+    <div class="gold kicker">PRIMER ACERTIJO</div>
+    <h2>¡Demostrad cuánto sabéis!</h2>
+    <p class="intro">¿Qué ciudad de Gran Bretaña vamos a conocer? ¿Y cómo se llama en su propio idioma?</p>
+    <div class="mission-buttons">
+      <button class="secondary quiz-option" data-answer="LONDRES">LONDRES</button>
+      <button class="secondary quiz-option" data-answer="LONDON">LONDON</button>
+      <button class="secondary quiz-option" data-answer="LIVERPOOL">LIVERPOOL</button>
+    </div>
+    <p id="quizMessage" class="small"></p>
+  </div>
+</div>
+
+<div id="quizMuseum" class="hidden">
   <div class="panel center">
     <div class="gold kicker">SEGUNDO ACERTIJO</div>
     <h2>¡Vamos con el siguiente reto!</h2>
@@ -235,7 +248,9 @@ button:disabled{opacity:.4}
     <button id="museumSubmit" class="secondary">COMPROBAR RESPUESTA</button>
     <p id="museumMessage" class="small"></p>
   </div>
-      <div id="quizMission" class="hidden">
+</div>
+
+<div id="quizMission" class="hidden">
   <div class="panel center">
     <div class="gold kicker">TERCER ACERTIJO</div>
     <h2>¡Descubrid el parque misterioso!</h2>
@@ -262,27 +277,14 @@ button:disabled{opacity:.4}
       <span class="fixed-letter">R</span>
       <span class="fixed-letter">D</span>
       <span class="fixed-letter">E</span>
-<span class="fixed-letter">N</span>
-<input class="cross-letter" maxlength="1" data-answer="S">
+      <span class="fixed-letter">N</span>
+      <input class="cross-letter" maxlength="1" data-answer="S">
     </div>
 
     <button id="missionSubmit" class="secondary">COMPROBAR</button>
     <p id="missionMessage" class="small"></p>
   </div>
-</div>
-</div>
-  <div class="panel center">
-    <div class="gold kicker">PRIMER ACERTIJO</div>
-    <h2>¡Demostrad cuánto sabéis!</h2>
-    <p class="intro">¿Qué ciudad de Gran Bretaña vamos a conocer? ¿Y cómo se llama en su propio idioma?</p>
-    <div class="mission-buttons">
-      <button class="secondary quiz-option" data-answer="LONDRES">LONDRES</button>
-      <button class="secondary quiz-option" data-answer="LONDON">LONDON</button>
-      <button class="secondary quiz-option" data-answer="LIVERPOOL">LIVERPOOL</button>
-    </div>
-    <p id="quizMessage" class="small"></p>
-  </div>
-</div>
+</div>  
 <div class="footer">AVENTURA LONDINENSE · 30·12·2026</div>
 </div>
 <script>
