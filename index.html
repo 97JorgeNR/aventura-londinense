@@ -134,6 +134,45 @@ button:disabled{opacity:.4}
  background:#d8bd83;
  color:#17243a;
 }
+  #quizTower31,
+#quizThames31,
+#quizHyde31,
+#quizPint31{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#101d2bee;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow-y:auto;
+}
+
+#quizTower31 .panel,
+#quizThames31 .panel,
+#quizHyde31 .panel,
+#quizPint31 .panel{
+  width:100%;
+  max-width:500px;
+  margin:auto;
+}
+
+#thames31Answer,
+#hyde31Answer,
+#pint31Answer{
+  width:100%;
+  box-sizing:border-box;
+  margin:16px 0;
+  padding:14px;
+  border-radius:10px;
+}
+
+#quizTower31 .cross-letter,
+#quizTower31 .fixed-letter{
+  min-width:0;
+  flex-shrink:1;
+}
 </style>
 </head>
 <body>
@@ -285,6 +324,62 @@ button:disabled{opacity:.4}
     <p id="missionMessage" class="small"></p>
   </div>
 </div>  
+  <div id="quizTower31" class="hidden">
+  <div class="panel center">
+    <div class="gold kicker">PRIMER ACERTIJO · 31 DE DICIEMBRE</div>
+    <h2>¡Los guardianes misteriosos!</h2>
+    <p class="intro">¿Qué nombre tienen los señores que vamos a conocer y que siempre hemos visto en una botella de alcohol?</p>
+
+    <div class="crossword">
+      <input class="cross-letter" maxlength="1" data-answer="B">
+      <span class="fixed-letter">E</span>
+      <input class="cross-letter" maxlength="1" data-answer="E">
+      <span class="fixed-letter">F</span>
+      <span class="fixed-letter">E</span>
+      <span class="fixed-letter">A</span>
+      <input class="cross-letter" maxlength="1" data-answer="T">
+      <span class="fixed-letter">E</span>
+      <span class="fixed-letter">R</span>
+      <input class="cross-letter" maxlength="1" data-answer="S">
+    </div>
+
+    <button id="tower31Submit" class="secondary">COMPROBAR</button>
+    <p id="tower31Message" class="small"></p>
+  </div>
+</div>
+
+<div id="quizThames31" class="hidden">
+  <div class="panel center">
+    <div class="gold kicker">SEGUNDO ACERTIJO · 31 DE DICIEMBRE</div>
+    <h2>¡Un tesoro muy valioso!</h2>
+    <p class="intro">Acabamos de estar en un lugar donde se guarda algo muy valioso. ¿Dónde hemos estado?</p>
+    <input id="thames31Answer" type="text" placeholder="Escribid vuestra respuesta">
+    <button id="thames31Submit" class="secondary">COMPROBAR RESPUESTA</button>
+    <p id="thames31Message" class="small"></p>
+  </div>
+</div>
+
+<div id="quizHyde31" class="hidden">
+  <div class="panel center">
+    <div class="gold kicker">TERCER ACERTIJO · 31 DE DICIEMBRE</div>
+    <h2>¡Londres desde las alturas!</h2>
+    <p class="intro">Vamos a disfrutar de las vistas desde las alturas, pero no desde la famosa noria de Londres. ¿Sabéis cómo se llama esa noria?</p>
+    <input id="hyde31Answer" type="text" placeholder="Escribid vuestra respuesta">
+    <button id="hyde31Submit" class="secondary">COMPROBAR RESPUESTA</button>
+    <p id="hyde31Message" class="small"></p>
+  </div>
+</div>
+
+<div id="quizPint31" class="hidden">
+  <div class="panel center">
+    <div class="gold kicker">CUARTO ACERTIJO · 31 DE DICIEMBRE</div>
+    <h2>¡Brindemos por nuestra aventura!</h2>
+    <p class="intro">Antes de las uvas vamos a brindar. ¿Cómo se le llama aquí a una medida típica de cerveza?</p>
+    <input id="pint31Answer" type="text" placeholder="Escribid vuestra respuesta">
+    <button id="pint31Submit" class="secondary">COMPROBAR RESPUESTA</button>
+    <p id="pint31Message" class="small"></p>
+  </div>
+</div>
 <div class="footer">AVENTURA LONDINENSE · 30·12·2026</div>
 </div>
 <script>
@@ -407,18 +502,43 @@ el.innerHTML=`<div class="art">${a.emoji}</div><div class="info"><div class="tim
   $("quiz").dataset.activity=a.id;
   $("quizMessage").textContent="";
   $("quiz").classList.remove("hidden");
+
  } else if(a.id==="museum" && localStorage.getItem("quiz_museum_unlocked_v2")!=="1"){
   $("museumAnswer").value="";
   $("museumMessage").textContent="";
   $("quizMuseum").classList.remove("hidden");
+
  } else if(a.id==="mission" && localStorage.getItem("quiz_mission_unlocked")!=="1"){
   $("quizMission").querySelectorAll(".cross-letter").forEach(input=>input.value="");
   $("missionMessage").textContent="";
   $("quizMission").classList.remove("hidden");
-  } else {
+
+ } else if(a.id==="tower" && localStorage.getItem("quiz_tower31_unlocked")!=="1"){
+  $("quizTower31").querySelectorAll(".cross-letter").forEach(input=>input.value="");
+  $("tower31Message").textContent="";
+  $("quizTower31").classList.remove("hidden");
+
+ } else if(a.id==="londonbridge" && localStorage.getItem("quiz_thames31_unlocked")!=="1"){
+  $("thames31Answer").value="";
+  $("thames31Message").textContent="";
+  $("quizThames31").classList.remove("hidden");
+
+ } else if((a.id==="transfer"||a.id==="winter") && localStorage.getItem("quiz_hyde31_unlocked")!=="1"){
+  $("quizHyde31").dataset.activity=a.id;
+  $("hyde31Answer").value="";
+  $("hyde31Message").textContent="";
+  $("quizHyde31").classList.remove("hidden");
+
+ } else if((a.id==="apartment31"||a.id==="mayfairwalk") && localStorage.getItem("quiz_pint31_unlocked")!=="1"){
+  $("quizPint31").dataset.activity=a.id;
+  $("pint31Answer").value="";
+  $("pint31Message").textContent="";
+  $("quizPint31").classList.remove("hidden");
+
+ } else {
   showDetail(a);
  }
-});;
+});
 
     $("activities").appendChild(el);
   });
@@ -617,6 +737,64 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
   if(actividad) showDetail(actividad);
  } else {
   $("missionMessage").textContent="¡Todavía faltan letras! ¡Seguid intentándolo!";
+ }
+});
+  $("tower31Submit").addEventListener("click",()=>{
+ const casillas=$("quizTower31").querySelectorAll(".cross-letter");
+ const correcta=Array.from(casillas).every(input=>
+  input.value.trim().toUpperCase()===input.dataset.answer
+ );
+
+ if(correcta){
+  localStorage.setItem("quiz_tower31_unlocked","1");
+  $("quizTower31").classList.add("hidden");
+  $("tower31Message").textContent="";
+  const actividad=activities.find(a=>a.id==="tower");
+  if(actividad) showDetail(actividad);
+ } else {
+  $("tower31Message").textContent="¡Todavía faltan letras o alguna no es correcta! ¡Seguid intentándolo!";
+ }
+});
+
+$("thames31Submit").addEventListener("click",()=>{
+ const respuesta=$("thames31Answer").value.trim().toUpperCase();
+
+ if(respuesta==="TORRE DE LONDRES"){
+  localStorage.setItem("quiz_thames31_unlocked","1");
+  $("quizThames31").classList.add("hidden");
+  $("thames31Message").textContent="";
+  const actividad=activities.find(a=>a.id==="londonbridge");
+  if(actividad) showDetail(actividad);
+ } else {
+  $("thames31Message").textContent="¡Esa no es la respuesta! ¡Probad otra vez!";
+ }
+});
+
+$("hyde31Submit").addEventListener("click",()=>{
+ const respuesta=$("hyde31Answer").value.trim().toUpperCase();
+
+ if(respuesta==="LONDON EYE"){
+  localStorage.setItem("quiz_hyde31_unlocked","1");
+  $("quizHyde31").classList.add("hidden");
+  $("hyde31Message").textContent="";
+  const actividad=activities.find(a=>a.id===$("quizHyde31").dataset.activity);
+  if(actividad) showDetail(actividad);
+ } else {
+  $("hyde31Message").textContent="¡Esa no es la respuesta! ¡Probad otra vez!";
+ }
+});
+
+$("pint31Submit").addEventListener("click",()=>{
+ const respuesta=$("pint31Answer").value.trim().toUpperCase();
+
+ if(respuesta==="PINTA"){
+  localStorage.setItem("quiz_pint31_unlocked","1");
+  $("quizPint31").classList.add("hidden");
+  $("pint31Message").textContent="";
+  const actividad=activities.find(a=>a.id===$("quizPint31").dataset.activity);
+  if(actividad) showDetail(actividad);
+ } else {
+  $("pint31Message").textContent="¡Esa no es la respuesta! ¡Probad otra vez!";
  }
 });
 </script>
