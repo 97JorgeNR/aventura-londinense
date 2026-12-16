@@ -173,6 +173,48 @@ button:disabled{opacity:.4}
   min-width:0;
   flex-shrink:1;
 }
+  #audioguiaTorre{
+  margin-top:24px;
+}
+.audio-chapter{
+  margin:24px 0;
+}
+.audio-chapter h3{
+  color:#d8bd83;
+  font-size:20px;
+  font-weight:500;
+  margin-bottom:16px;
+}
+.audio-stop{
+  background:#17283b;
+  border:1px solid #c9a45c;
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+.audio-stop img{
+  width:100%;
+  height:210px;
+  object-fit:contain;
+  background:#101d2b;
+  display:block;
+}
+.audio-info{
+  padding:15px;
+}
+.audio-info h4{
+  color:#d8bd83;
+  font-size:18px;
+  margin:0 0 10px;
+}
+.audio-info p{
+  font-size:14px;
+  line-height:1.5;
+}
+.audio-stop audio{
+  width:100%;
+  margin-top:10px;
+}
 </style>
 </head>
 <body>
@@ -578,8 +620,89 @@ if(a.id==="mission"){
     <h2 style="font-weight:400;margin:4px 0">${a.title}</h2>
    </div>
   </div>
-  <p>${a.desc}</p>
- `;
+   <p>${a.desc}</p>
+  ${a.id==="tower" ? '<div id="audioguiaTorre"></div>' : ''}
+  `;
+ if(a.id==="tower") mostrarAudioguia();
+}
+
+function mostrarAudioguia(){
+ const capitols=[
+  ["01 · L'arribada",[
+   ["01a","L'entrada i el fossat","Situeu-vos davant del fossat, abans d'entrar."],
+   ["01b","Les muralles i l'entrada","Observeu les muralles de la fortalesa."]
+  ]],
+  ["02 · La fortalesa medieval",[
+   ["02a","La Porta dels Traïdors","Busqueu l'arc de pedra de Traitors' Gate."],
+   ["02b","La Torre de Sant Tomàs","Mireu la torre situada damunt de la Porta dels Traïdors."]
+  ]],
+  ["03 · Els guardians de la Torre",[
+   ["03a","Els Beefeaters","Busqueu un dels guardians amb el seu uniforme."],
+   ["03b","La cerimònia de les claus","Situeu-vos a prop de les cases dels guardians."]
+  ]],
+  ["04 · Les joies de la Corona",[
+   ["04a","Les joies de la Corona","Situeu-vos davant de l'entrada de la Jewel House."],
+   ["04b","Els grans diamants","Observeu les corones i els grans diamants de la col·lecció."],
+   ["04c","Els objectes de coronació","Busqueu els ceptres i els objectes de coronació."]
+  ]],
+  ["05 · La Torre Blanca",[
+   ["05a","La Torre Blanca","Situeu-vos davant de la gran torre central."],
+   ["05b","Les armadures d'Enric VIII","Busqueu les armadures a l'exposició Line of Kings."],
+   ["05c","La capella de Sant Joan","Busqueu la capella romànica dins de la Torre Blanca."]
+  ]],
+  ["06 · Secrets de Tower Green",[
+   ["06a","Tower Green i Anna Bolena","Situeu-vos davant de la zona de gespa de Tower Green."],
+   ["06b","El monument commemoratiu","Busqueu el monument circular amb el coixí de vidre."],
+   ["06c","Joana Grey i la Casa de la Reina","Observeu les cases amb entramat de fusta."]
+  ]],
+  ["07 · La Torre Sangonosa",[
+   ["07a","La Torre Sangonosa","Situeu-vos davant de la Bloody Tower."],
+   ["07b","El misteri dels dos prínceps","Continueu a la Torre Sangonosa."],
+   ["07c","Walter Raleigh","Visiteu les estances de la torre, si estan obertes."]
+  ]],
+  ["08 · Els corbs de la Torre",[
+   ["08a","Els corbs i la llegenda","Busqueu els corbs o els seus recintes."],
+   ["08b","Les curiositats dels corbs","Observeu els corbs sense molestar-los."]
+  ]],
+  ["09 · El comiat",[
+   ["09","Fins aviat, Torre de Londres!","Escolteu aquest últim àudio quan us acosteu a la sortida."]
+  ]]
+ ];
+
+ $("audioguiaTorre").innerHTML=`
+  <div class="center">
+   <div class="gold kicker">UNA VISITA MOLT ESPECIAL</div>
+   <h2>Audioguia de la Torre de Londres</h2>
+   <p>9 capítols · 21 àudios en català</p>
+   <p>Poseu-vos els auriculars i gaudiu de la visita!</p>
+  </div>
+ `+capitols.map(([capitol,parades])=>`
+  <section class="audio-chapter">
+   <h3>${capitol}</h3>
+   ${parades.map(([numero,titol,lloc])=>`
+    <div class="audio-stop">
+     <img loading="lazy"
+          src="audioguia/fotos/torre_${numero}.jpg"
+          alt="${titol}">
+     <div class="audio-info">
+      <h4>${titol}</h4>
+      <p>📍 ${lloc}</p>
+      <audio controls preload="none"
+       src="audioguia/torre_${numero}.mp3">
+      </audio>
+     </div>
+    </div>
+   `).join("")}
+  </section>
+ `).join("");
+
+ $("audioguiaTorre").querySelectorAll("audio").forEach(audio=>{
+  audio.addEventListener("play",()=>{
+   $("audioguiaTorre").querySelectorAll("audio").forEach(altre=>{
+    if(altre!==audio) altre.pause();
+   });
+  });
+ });
 }
 
 $("day30").addEventListener("click",()=>{
