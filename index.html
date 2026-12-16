@@ -682,7 +682,7 @@ function mostrarAudioguia(){
    ${parades.map(([numero,titol,lloc])=>`
     <div class="audio-stop">
      <img loading="lazy"
-          src="audioguia/fotos/torre_${numero}.jpg"
+          src="audioguia/fotos/torre_${numero}.${["01a","01b","02a","04c"].includes(numero) ? "jfif" : numero==="03a" ? "JPG" : "jpg"}"
           alt="${titol}">
      <div class="audio-info">
       <h4>${titol}</h4>
